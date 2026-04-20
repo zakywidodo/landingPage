@@ -1,0 +1,466 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* BACKGROUND */
+body {
+    background: linear-gradient(135deg, #00AA5B, #00D27A);
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    z-index: 1000; /* Tambahkan ini agar navbar selalu di paling depan */
+
+    /* Warna Hijau FastOn dengan transparansi 60% */
+    background: rgba(46, 204, 113, 0.6); 
+    
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Garis tepi tipis agar lebih mewah */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.navbar ul {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    position: relative;
+}
+
+/* Hover underline */
+.navbar a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: white;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* SECTION */
+.section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+/* GLASS */
+.glass {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+/* Hover card */
+.glass:hover {
+    transform: translateY(-5px);
+}
+
+/* HERO */
+.hero {
+    /* Panggil gambar driver tadi */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('img/hero-bg.png');
+    
+    /* Pengaturan agar gambar penuh dan rapi */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Agar tinggi hero section memenuhi layar */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tambahan agar efek Glassmorphism terlihat jelas */
+.glass {
+    background: rgba(255, 255, 255, 0.2); /* Transparan putih */
+    backdrop-filter: blur(10px); /* Efek blur di belakang kotak */
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    border-radius: 10px;
+    background: white;
+    color: #00AA5B;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #00D27A;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* CARD */
+.card {
+    width: 220px;
+}
+.about-container {
+    padding: 80px 10%;
+    background: #f4f4f4; /* Warna netral agar mata istirahat dari warna hijau */
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap; /* Agar responsif di HP */
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.about-text {
+    flex: 1;
+    min-width: 300px;
+    color: #333 !important; /* Teks gelap agar kontras dengan bg terang */
+    text-align: left !important;
+}
+
+.about-text h2 {
+    color: #2ecc71;
+    margin-bottom: 20px;
+}
+.services-container {
+    padding: 60px 20px;
+    text-align: center; /* Membuat judul "Layanan Kami" otomatis ke tengah */
+}
+
+.section-title {
+    display: block;      /* Memastikan judul mengambil satu baris penuh di atas */
+    width: 100%;
+    margin-bottom: 40px; /* Memberi jarak antara judul dan kartu */
+    font-size: 2.5rem;
+    color: white;
+}
+
+.services-grid {
+    display: flex;
+    flex-direction: row;    /* Kartu tetap berjejer ke samping */
+    justify-content: center; /* Kartu-kartu akan kumpul di tengah (Align Center) */
+    align-items: stretch;
+    gap: 20px;
+    flex-wrap: wrap;        /* Supaya kalau di HP, kartunya turun ke bawah otomatis */
+}
+
+.card {
+    flex: 1;
+    min-width: 280px;
+    max-width: 350px;
+    padding: 40px 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+/* Efek saat kartu disentuh/hover */
+.card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.icon-box {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+.icon-green {
+    font-size: 3.5rem; /* Ukuran ikon */
+    color: #2ecc71;   /* Warna hijau FastOn */
+    margin-bottom: 20px;
+    display: block;
+}
+
+/* Efek saat kartu di-hover agar ikonnya sedikit menyala */
+.card:hover .icon-green {
+    color: #fff; /* Atau biarkan hijau, terserah selera */
+}
+/* Container Utama Portfolio */
+.portfolio-container {
+    padding: 100px 10%;
+    background: #F7FCF9; /* Warna putih mint agar bersih sesuai request */
+    text-align: center;
+}
+
+.portfolio-header {
+    margin-bottom: 50px;
+}
+
+/* Tulisan Kecil di atas Judul */
+.badge-mini {
+    display: inline-block;
+    padding: 5px 15px;
+    border: 1px solid #00AA5B;
+    color: #00AA5B;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.portfolio-header h2 {
+    font-size: 2.5rem;
+    color: #333; /* Teks gelap agar terbaca di bg putih */
+    margin-bottom: 10px;
+}
+
+.text-highlight {
+    color: #00AA5B;
+}
+
+.portfolio-header p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* Pengaturan Grid Foto */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Card Foto Portofolio */
+.portfolio-card {
+    border-radius: 40px; /* Lengkungan besar seperti di gambar */
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    height: 350px; /* Tentukan tinggi agar seragam */
+}
+
+.portfolio-card:hover {
+    transform: translateY(-10px);
+}
+
+.portfolio-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Agar gambar tidak gepeng */
+    display: block;
+}
+
+/* Responsif untuk HP */
+@media (max-width: 768px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+    .portfolio-header h2 {
+        font-size: 1.8rem;
+    }
+}
+/* Section FAQ jadi Putih */
+.faq-white {
+    background: #FFFFFF !important; /* Timpa background linear-gradient tadi */
+    height: auto !important;
+    padding: 100px 0;
+}
+
+.faq-container-simple {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Paksa judul FAQ jadi Gelap */
+.faq-white h2 {
+    color: #1a1a1a !important; 
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Styling kartu FAQ agar tidak 'glass' (karena di bg putih efek glass tidak kelihatan) */
+.faq-card-simple {
+    background: #f9f9f9; /* Abu-abu sangat muda */
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    border-left: 5px solid #00AA5B; /* Kasih aksen garis hijau di samping */
+    transition: 0.3s;
+}
+
+.faq-card-simple:hover {
+    background: #ffffff;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* Paksa teks Pertanyaan & Jawaban jadi Gelap */
+.faq-card-simple h3 {
+    color: #333 !important;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.faq-card-simple p {
+    color: #666 !important;
+    text-align: left;
+    margin: 0;
+}
+/* Background Putih untuk Section Contact */
+.contact-white {
+    background: #ffffff !important;
+    color: #333 !important;
+    height: auto !important;
+    padding: 100px 20px;
+}
+
+.contact-container-simple {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Judul khusus Contact Putih */
+.contact-white h2 {
+    color: #1a1a1a !important;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.contact-white p {
+    color: #666 !important;
+    margin-bottom: 40px;
+}
+
+/* Kartu Putih Minimalis */
+.contact-card-white {
+    background: #d1dfd7;
+    border: 1px solid #eee;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+}
+
+.contact-details {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.detail-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-icon {
+    font-size: 1.5rem;
+}
+
+.detail-box p {
+    margin: 0 !important;
+    font-weight: 500;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 30px 0;
+}
+
+/* Tombol WhatsApp Modern */
+.btn-wa-modern {
+    display: inline-block;
+    background: #00AA5B; /* Hijau FastOn */
+    color: white !important;
+    padding: 18px 40px;
+    border-radius: 15px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0, 170, 91, 0.2);
+}
+
+.btn-wa-modern:hover {
+    background: #008f4c;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(0, 170, 91, 0.3);
+}
+/* Efek bayangan di bagian atas section putih */
+.portfolio-container, .faq-white, .contact-white {
+    box-shadow: inset 0 20px 20px -20px rgba(0,0,0,0.1); 
+    /* Ini bikin bayangan halus di bagian dalam atas section */
+}
+.section-divider {
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(0, 170, 91, 0.2), transparent);
+    margin: 0 auto;
+    padding-top: 50px; /* Jarak garis dari konten di atasnya */
+}
+.detail-box {
+    display: flex;
+    flex-direction: column;   /* atas ke bawah */
+    align-items: center;      /* rata tengah horizontal */
+    text-align: center;       /* teks juga ke tengah */
+    gap: 5px;
+}
